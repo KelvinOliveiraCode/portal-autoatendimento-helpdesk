@@ -6,7 +6,7 @@
 
 ## What it is
 
-**A helpdesk self-service portal**: a **Flask app** where users open and track their own tickets — creation via form, listing and per-id detail. Data in **SQLite** via `sqlite3` (stdlib). It is an educational simple CRUD web-portal lab.
+**A helpdesk self-service portal**: a **Flask app** where users open and track their own tickets, creation via form, listing and per-id detail. Data in **SQLite** via `sqlite3` (stdlib). It is an educational simple CRUD web-portal lab.
 
 ## Status
 
@@ -15,10 +15,10 @@ An educational lab, working and tested (5 tests).
 ## Features
 
 - **Routes** (`routes.py`):
-  - `GET /` — home page.
-  - `GET /tickets` — lists tickets.
-  - `GET/POST /tickets/novo` — creation form.
-  - `GET /tickets/<id>` — ticket detail.
+  - `GET /`, home page.
+  - `GET /tickets`, lists tickets.
+  - `GET/POST /tickets/novo`, creation form.
+  - `GET /tickets/<id>`, ticket detail.
 - **Model/persistence** (`models.py`): `Ticket` dataclass, `criar_ticket(tipo, descricao)`, `listar_tickets`, `obter_ticket`; `init_db` + `get_connection` (SQLite).
 - **Flask blueprint** (`bp`) to organise routes.
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 portal-autoatendimento-helpdesk/
 ├── pyproject.toml · BRIEF.md
 ├── src/portal_autoatendimento_helpdesk/
@@ -77,8 +77,8 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **SQLite via stdlib**: zero external services; the trade-off is no migrations/ORM.
-- **Blueprint**: routes separated from app creation, easy to mount in another WSGI server.
+- SQLite via stdlib: zero external services; the trade-off is no migrations/ORM.
+- Blueprint: routes separated from app creation, easy to mount in another WSGI server.
 
 ## Known limitations and roadmap
 
@@ -91,4 +91,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

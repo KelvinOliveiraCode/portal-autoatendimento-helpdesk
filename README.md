@@ -6,7 +6,7 @@
 
 ## O que é
 
-**Portal de autoatendimento de helpdesk**: uma **aplicação Flask** onde o usuário abre e acompanha seus próprios tickets — criação por formulário, listagem e detalhe por id. Dados em **SQLite** via `sqlite3` (stdlib). É um laboratório educacional de portal web simples com CRUD.
+**Portal de autoatendimento de helpdesk**: uma **aplicação Flask** onde o usuário abre e acompanha seus próprios tickets, criação por formulário, listagem e detalhe por id. Dados em **SQLite** via `sqlite3` (stdlib). É um laboratório educacional de portal web simples com CRUD.
 
 ## Status
 
@@ -15,10 +15,10 @@ Laboratório educacional funcional e testado (5 testes).
 ## Funcionalidades
 
 - **Rotas** (`routes.py`):
-  - `GET /` — página inicial.
-  - `GET /tickets` — lista tickets.
-  - `GET/POST /tickets/novo` — formulário de criação.
-  - `GET /tickets/<id>` — detalhe do ticket.
+  - `GET /`, página inicial.
+  - `GET /tickets`, lista tickets.
+  - `GET/POST /tickets/novo`, formulário de criação.
+  - `GET /tickets/<id>`, detalhe do ticket.
 - **Modelo/persistência** (`models.py`): dataclass `Ticket`, `criar_ticket(tipo, descricao)`, `listar_tickets`, `obter_ticket`; `init_db` + `get_connection` (SQLite).
 - **Blueprint** Flask (`bp`) para organizar as rotas.
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 portal-autoatendimento-helpdesk/
 ├── pyproject.toml · BRIEF.md
 ├── src/portal_autoatendimento_helpdesk/
@@ -77,8 +77,8 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **SQLite via stdlib**: zero serviços externos; em troca, sem migrações/ORM.
-- **Blueprint**: rotas separadas da criação do app, fácil de montar em outro WSGI.
+- SQLite via stdlib: zero serviços externos; em troca, sem migrações/ORM.
+- Blueprint: rotas separadas da criação do app, fácil de montar em outro WSGI.
 
 ## Limitações conhecidas e roadmap
 
@@ -91,4 +91,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
